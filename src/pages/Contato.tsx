@@ -17,6 +17,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { site } from "@/data/site";
+import { supabase } from "@/lib/supabase";
 
 const contatoSchema = z.object({
   nome: z.string().min(2, "Informe seu nome."),
@@ -38,22 +39,18 @@ export function Contato() {
   async function onSubmit(values: ContatoForm) {
     setEnviando(true);
     try {
-      // Simulacao de envio. Para plugar uma API real, substitua o bloco abaixo
-      // por uma chamada fetch/axios, por exemplo:
-      //
-      // await fetch("/api/contato", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify(values),
-      // });
-      console.log("Mensagem de contato:", values);
-      await new Promise((r) => setTimeout(r, 700));
+      const { error } = await supabase
+        .from("contact_messages")
+        .insert(values);
+
+      if (error) throw error;
 
       toast.success("Mensagem enviada", {
         description: "Obrigado pelo contato. Respondemos em breve.",
       });
       form.reset();
-    } catch {
+    } catch (err) {
+      console.error("Erro ao enviar mensagem de contato:", err);
       toast.error("Nao foi possivel enviar", {
         description: "Tente novamente em instantes.",
       });
