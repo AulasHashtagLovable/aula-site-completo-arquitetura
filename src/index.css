@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* CSS variables espelhando os tokens da paleta */
+    --paper: #f5f3ef;
+    --ink: #1a1a1a;
+    --sand: #d9cfc1;
+    --stone: #8a8580;
+    --clay: #6e5c4e;
+  }
+
+  * {
+    @apply border-sand;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-weight: 400;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+@layer components {
+  /* Rotulo pequeno em caixa alta com tracking aberto: "01 — RESIDENCIAL" */
+  .label-eyebrow {
+    @apply font-sans text-xs uppercase tracking-label text-stone;
+  }
+
+  /* Titulo de display serifado com tracking levemente negativo */
+  .display {
+    @apply font-display font-light tracking-tightish text-ink;
+  }
+
+  /* Link de texto com acento terroso no hover */
+  .link-underline {
+    @apply relative inline-block text-ink transition-colors duration-300 ease-soft hover:text-clay;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-0 bg-clay transition-all duration-300 ease-soft;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  /* Estado base e revelado do reveal por IntersectionObserver */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
